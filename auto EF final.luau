@@ -1760,63 +1760,64 @@ local function buildUI()
 
 	local function corner(o, r) new("UICorner", { CornerRadius = UDim.new(0, r or 6) }, o) end
 	local function label(parent, text, size, color, h)
-		return new("TextLabel", { Size = UDim2.new(1, 0, 0, h or 20), BackgroundTransparency = 1, Text = text,
-			TextColor3 = color or C.text, Font = Enum.Font.Gotham, TextSize = size or 13,
+		return new("TextLabel", { Size = UDim2.new(1, 0, 0, h or 16), BackgroundTransparency = 1, Text = text,
+			TextColor3 = color or C.text, Font = Enum.Font.Gotham, TextSize = size or 11,
 			TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true }, parent)
 	end
 	local function button(parent, text, color, h)
-		local b = new("TextButton", { Size = UDim2.new(1, 0, 0, h or 28), BackgroundColor3 = color, Text = text,
-			TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.GothamBold, TextSize = 13, BorderSizePixel = 0,
+		local b = new("TextButton", { Size = UDim2.new(1, 0, 0, h or 22), BackgroundColor3 = color, Text = text,
+			TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.GothamBold, TextSize = 11, BorderSizePixel = 0,
 			AutoButtonColor = true }, parent)
 		corner(b)
 		return b
 	end
 
 	-- Window
-	local WIN_H = 400
-	local MINI_H = 140
-	local win = new("Frame", { Size = UDim2.fromOffset(280, WIN_H), Position = UDim2.fromOffset(20, 80),
+	local WIN_W = 230
+	local WIN_H = 250
+	local MINI_H = 118
+	local win = new("Frame", { Size = UDim2.fromOffset(WIN_W, WIN_H), Position = UDim2.fromOffset(20, 80),
 		BackgroundColor3 = C.bg, BorderSizePixel = 0, Active = true, ClipsDescendants = true }, gui_root)
 	corner(win, 8)
-	local title = new("Frame", { Size = UDim2.new(1, 0, 0, 30), BackgroundColor3 = C.title, BorderSizePixel = 0 }, win)
+	local title = new("Frame", { Size = UDim2.new(1, 0, 0, 24), BackgroundColor3 = C.title, BorderSizePixel = 0 }, win)
 	corner(title, 8)
 	new("TextLabel", { Size = UDim2.new(1, -70, 1, 0), Position = UDim2.fromOffset(10, 0), BackgroundTransparency = 1,
-		Text = "🌲 Enchan Forest • Auto Hunt", TextColor3 = C.text, Font = Enum.Font.GothamBold, TextSize = 13,
+		Text = "🌲 EF • Auto Hunt", TextColor3 = C.text, Font = Enum.Font.GothamBold, TextSize = 12,
 		TextXAlignment = Enum.TextXAlignment.Left }, title)
-	local minBtn = new("TextButton", { Size = UDim2.fromOffset(26, 22), Position = UDim2.new(1, -60, 0, 4),
+	local minBtn = new("TextButton", { Size = UDim2.fromOffset(22, 18), Position = UDim2.new(1, -50, 0, 3),
 		BackgroundColor3 = C.field, Text = "—", TextColor3 = C.text, Font = Enum.Font.GothamBold, TextSize = 13, BorderSizePixel = 0 }, title)
 	corner(minBtn, 4)
-	local closeBtn = new("TextButton", { Size = UDim2.fromOffset(26, 22), Position = UDim2.new(1, -30, 0, 4),
+	local closeBtn = new("TextButton", { Size = UDim2.fromOffset(22, 18), Position = UDim2.new(1, -25, 0, 3),
 		BackgroundColor3 = C.red, Text = "X", TextColor3 = Color3.new(1, 1, 1), Font = Enum.Font.GothamBold, TextSize = 13, BorderSizePixel = 0 }, title)
 	corner(closeBtn, 4)
 
 	-- isi window dibuat bisa di-scroll (mouse wheel / geser sentuh / tarik scrollbar)
-	local body = new("ScrollingFrame", { Position = UDim2.fromOffset(0, 30), Size = UDim2.new(1, 0, 1, -30),
+	local body = new("ScrollingFrame", { Position = UDim2.fromOffset(0, 24), Size = UDim2.new(1, 0, 1, -24),
 		BackgroundTransparency = 1, BorderSizePixel = 0, Active = true,
 		ScrollingDirection = Enum.ScrollingDirection.Y, CanvasSize = UDim2.new(0, 0, 0, 0),
-		AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 5,
+		AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 4,
 		ScrollBarImageColor3 = Color3.fromRGB(110, 115, 135), ScrollBarImageTransparency = 0.2,
 		ElasticBehavior = Enum.ElasticBehavior.Never }, win)
-	new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, body)
-	new("UIPadding", { PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 10), PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 14) }, body)
+	new("UIListLayout", { Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder }, body)
+	new("UIPadding", { PaddingTop = UDim.new(0, 5), PaddingBottom = UDim.new(0, 6), PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 10) }, body)
 
 	local order = 0
 	local function nextOrder() order += 1 return order end
 
-	statusLbl = label(body, "Status: Idle", 12, C.dim, 22); statusLbl.LayoutOrder = nextOrder()
-	killsLbl = label(body, "☠ Monster terbunuh: 0", 15, Color3.fromRGB(255, 200, 90), 26)
+	statusLbl = label(body, "Status: Idle", 11, C.dim, 28); statusLbl.LayoutOrder = nextOrder()
+	killsLbl = label(body, "☠ Monster terbunuh: 0", 13, Color3.fromRGB(255, 200, 90), 18)
 	killsLbl.Font = Enum.Font.GothamBold; killsLbl.LayoutOrder = nextOrder()
 
-	local startBtn = button(body, "▶ Start", C.accent, 32); startBtn.LayoutOrder = nextOrder()
+	local startBtn = button(body, "▶ Start", C.accent, 26); startBtn.LayoutOrder = nextOrder()
 	local hideables = {}
 
 	local function inputRow(text, getter, lo, hi, setter)
-		local r = new("Frame", { Size = UDim2.new(1, 0, 0, 26), BackgroundTransparency = 1, LayoutOrder = nextOrder() }, body)
+		local r = new("Frame", { Size = UDim2.new(1, 0, 0, 20), BackgroundTransparency = 1, LayoutOrder = nextOrder() }, body)
 		hideables[#hideables + 1] = r
-		new("TextLabel", { Size = UDim2.new(0.62, 0, 1, 0), BackgroundTransparency = 1, Text = text, TextColor3 = C.text,
-			Font = Enum.Font.Gotham, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left }, r)
-		local tb = new("TextBox", { Size = UDim2.new(0.36, 0, 1, 0), Position = UDim2.new(0.64, 0, 0, 0), BackgroundColor3 = C.field,
-			Text = tostring(getter()), TextColor3 = C.text, Font = Enum.Font.Gotham, TextSize = 13, ClearTextOnFocus = false,
+		new("TextLabel", { Size = UDim2.new(0.7, 0, 1, 0), BackgroundTransparency = 1, Text = text, TextColor3 = C.text,
+			Font = Enum.Font.Gotham, TextSize = 11, TextScaled = false, TextTruncate = Enum.TextTruncate.AtEnd, TextXAlignment = Enum.TextXAlignment.Left }, r)
+		local tb = new("TextBox", { Size = UDim2.new(0.28, 0, 1, 0), Position = UDim2.new(0.72, 0, 0, 0), BackgroundColor3 = C.field,
+			Text = tostring(getter()), TextColor3 = C.text, Font = Enum.Font.Gotham, TextSize = 11, ClearTextOnFocus = false,
 			BorderSizePixel = 0 }, r)
 		corner(tb, 4)
 		tb.FocusLost:Connect(function()
@@ -1830,7 +1831,7 @@ local function buildUI()
 	inputRow("Min. tunggu drop (detik)", function() return CFG.LootWait end, 0, 60, function(v) CFG.LootWait = v end)
 	inputRow("Maks tunggu drop (detik)", function() return CFG.LootMax end, 0, 120, function(v) CFG.LootMax = v end)
 	-- mode ambil drop
-	local lootBtn = button(body, "", C.blue, 28); lootBtn.LayoutOrder = nextOrder()
+	local lootBtn = button(body, "", C.blue); lootBtn.LayoutOrder = nextOrder()
 	hideables[#hideables + 1] = lootBtn
 	local LM_TXT = { auto = "Drop: AUTO (deteksi + ambil)", sweep = "Drop: KELILING lokasi (tanpa deteksi)", off = "Drop: MATI (langsung lanjut)" }
 	local LM_NEXT = { auto = "sweep", sweep = "off", off = "auto" }
@@ -1850,8 +1851,8 @@ local function buildUI()
 	inputRow("Skip monster gagal (detik)", function() return CFG.MissBlacklist end, 5, 600, function(v) CFG.MissBlacklist = v end)
 
 	-- Lingkaran bidik: status + tombol mode
-	xhLbl = label(body, "Lingkaran bidik: -", 12, C.dim, 20); xhLbl.LayoutOrder = nextOrder()
-	local xhBtn = button(body, "", C.blue, 28); xhBtn.LayoutOrder = nextOrder()
+	xhLbl = label(body, "Lingkaran bidik: -", 11, C.dim, 16); xhLbl.LayoutOrder = nextOrder()
+	local xhBtn = button(body, "", C.blue); xhBtn.LayoutOrder = nextOrder()
 	hideables[#hideables + 1] = xhLbl
 	hideables[#hideables + 1] = xhBtn
 	local XH_TXT = { red = "Bidikan OK saat: MERAH", white = "Bidikan OK saat: PUTIH", off = "Bidikan: cek garis pandang saja" }
@@ -1863,7 +1864,7 @@ local function buildUI()
 	end)
 
 	-- aksi jika lingkaran tidak juga OK selama E ditahan
-	local failBtn = button(body, "", C.blue, 28); failBtn.LayoutOrder = nextOrder()
+	local failBtn = button(body, "", C.blue); failBtn.LayoutOrder = nextOrder()
 	hideables[#hideables + 1] = failBtn
 	local FA_TXT = { slot3 = "Gagal bidik: batal (tekan 3)", rmb = "Gagal bidik: batal (klik kanan)", release = "Gagal bidik: tetap lepas E" }
 	local FA_NEXT = { slot3 = "rmb", rmb = "release", release = "slot3" }
@@ -1873,9 +1874,9 @@ local function buildUI()
 		failBtn.Text = FA_TXT[CFG.FailAction]
 	end)
 
-	local targetLbl = label(body, "", 12, COL_GREEN, 32); targetLbl.LayoutOrder = nextOrder()
-	local avoidLbl = label(body, "", 12, COL_YELLOW, 32); avoidLbl.LayoutOrder = nextOrder()
-	local popBtn = button(body, "Pilih Monster ▸", C.blue, 28); popBtn.LayoutOrder = nextOrder()
+	local targetLbl = label(body, "", 11, COL_GREEN, 28); targetLbl.LayoutOrder = nextOrder()
+	local avoidLbl = label(body, "", 11, COL_YELLOW, 28); avoidLbl.LayoutOrder = nextOrder()
+	local popBtn = button(body, "Pilih Monster ▸", C.blue); popBtn.LayoutOrder = nextOrder()
 	hideables[#hideables + 1] = targetLbl
 	hideables[#hideables + 1] = avoidLbl
 	hideables[#hideables + 1] = popBtn
@@ -1955,7 +1956,7 @@ local function buildUI()
 	local minimized = false
 	minBtn.MouseButton1Click:Connect(function()
 		minimized = not minimized
-		win.Size = UDim2.fromOffset(280, minimized and MINI_H or WIN_H)
+		win.Size = UDim2.fromOffset(WIN_W, minimized and MINI_H or WIN_H)
 		for _, o in ipairs(hideables) do o.Visible = not minimized end
 		if minimized then pop.Visible = false end
 	end)
